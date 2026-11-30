@@ -16,7 +16,7 @@ $all = (int) ($_GET['all'] ?? 0);
 // Parse filters
 $statuses = isset($_GET['statuses']) ? array_filter(array_map('intval', (array)$_GET['statuses'])) : [];
 $priorities = isset($_GET['priorities']) ? array_filter(array_map('strtolower', (array)$_GET['priorities'])) : [];
-$assignedTo = (int) ($_GET['assigned_to'] ?? 0);
+$assignedTo = isset($_GET['assigned_to']) ? array_filter(array_map('intval', (array)$_GET['assigned_to'])) : [];
 $projectId = (int) ($_GET['project_id'] ?? 0);
 
 // Sorting
@@ -33,6 +33,12 @@ $offset = ($page - 1) * $limit;
 $where = "p.created_by = ? AND t.parent_id IS NULL";
 $whereParams = [$user['id']];
 
+// Filter by specific project if provided
+if ($projectId > 0) {
+    $where .= " AND t.project_id = ?";
+    $whereParams[] = $projectId;
+}
+
 // Multiple status_ids
 if (!empty($statuses)) {
     $placeholders = implode(',', array_fill(0, count($statuses), '?'));
@@ -47,10 +53,11 @@ if (!empty($priorities)) {
     $whereParams = array_merge($whereParams, $priorities);
 }
 
-// Single assigned_to
-if ($assignedTo > 0) {
-    $where .= " AND t.assigned_to = ?";
-    $whereParams[] = $assignedTo;
+// Multiple assigned_to
+if (!empty($assignedTo)) {
+    $placeholders = implode(',', array_fill(0, count($assignedTo), '?'));
+    $where .= " AND t.assigned_to IN ($placeholders)";
+    $whereParams = array_merge($whereParams, $assignedTo);
 }
 
 // Build ORDER BY (with separate params)

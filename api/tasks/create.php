@@ -12,6 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $user = auth_user();
 $projectId = (int) ($_POST['project_id'] ?? 0);
+$parentId = (int) ($_POST['parent_id'] ?? 0);
 $title = trim($_POST['title'] ?? '');
 $description = $_POST['description'] ?? null;
 $priority = $_POST['priority'] ?? 'normal';
@@ -24,12 +25,34 @@ if (!$title) {
     exit;
 }
 
+if (strlen($title) > 200) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => __('Task title cannot exceed 200 characters.')]);
+    exit;
+}
+
+if ($description && strlen($description) > 10000) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => __('Task description cannot exceed 10000 characters.')]);
+    exit;
+}
+
 $project = db_select("SELECT id FROM projects WHERE id = ? AND created_by = ?", [$projectId, $user['id']]);
 
 if (empty($project)) {
     http_response_code(403);
     echo json_encode(['success' => false, 'message' => __('Project not found.')]);
     exit;
+}
+
+// If parent_id is provided, validate that it exists and belongs to the same project
+if ($parentId > 0) {
+    $parentTask = db_select("SELECT id FROM tasks WHERE id = ? AND project_id = ?", [$parentId, $projectId]);
+    if (empty($parentTask)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => __('Parent task not found.')]);
+        exit;
+    }
 }
 
 $status = db_select("SELECT is_completed FROM task_statuses WHERE id = ?", [$statusId]);
@@ -48,6 +71,11 @@ $taskData = [
     'due_date' => $dueDate ?: null,
     'created_by' => $user['id']
 ];
+
+if ($parentId > 0) {
+    $taskData['parent_id'] = $parentId;
+}
+
 if ((bool) $status[0]['is_completed']) {
     $taskData['completed_at'] = db_select("SELECT NOW() AS completed_at")[0]['completed_at'];
 }

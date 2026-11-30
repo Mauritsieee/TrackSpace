@@ -16,7 +16,7 @@ $projects = db_select("
     SELECT p.id, p.name, p.description, p.color, p.priority, p.due_date, 
            COUNT(t.id) as task_count
     FROM projects p
-    LEFT JOIN tasks t ON p.id = t.project_id
+    LEFT JOIN tasks t ON p.id = t.project_id AND t.parent_id IS NULL
     WHERE p.created_by = ?
     GROUP BY p.id
     ORDER BY p.created_at DESC

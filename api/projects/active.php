@@ -25,7 +25,7 @@ $projects = db_select("
         COUNT(t.id) as total_tasks,
         SUM(CASE WHEN ts.slug = 'done' THEN 1 ELSE 0 END) as completed_tasks
     FROM projects p
-    LEFT JOIN tasks t ON p.id = t.project_id
+    LEFT JOIN tasks t ON p.id = t.project_id AND t.parent_id IS NULL
     LEFT JOIN task_statuses ts ON t.status_id = ts.id
     WHERE p.created_by = ?
     GROUP BY p.id

@@ -22,6 +22,18 @@ if (empty($name)) {
     exit;
 }
 
+if (strlen($name) > 150) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => __('Project name cannot exceed 150 characters.')]);
+    exit;
+}
+
+if ($description && strlen($description) > 5000) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => __('Project description cannot exceed 5000 characters.')]);
+    exit;
+}
+
 $id = db_insert('projects', [
     'name' => $name,
     'description' => $description ?: null,

@@ -95,11 +95,16 @@ function initKanbanDragDrop() {
                 const taskRow = evt.item;
                 const taskId = taskRow.dataset.taskId;
                 const newStatusId = evt.to.dataset.status;
+                const oldStatusId = evt.from.dataset.status;
+                
+                // Store the item in case we need to rollback
+                const movedItem = evt.item;
                 
                 TaskManager.update(taskId, { status_id: newStatusId }, function(err) {
                     if (err) {
+                        // Rollback: move item back to original column
+                        evt.from.insertBefore(movedItem, movedItem.previousElementSibling || evt.from.firstChild);
                         ts_alert(err, 'danger');
-                        loadTasks();
                     }
                 });
             }
