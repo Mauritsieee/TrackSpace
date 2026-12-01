@@ -27,10 +27,12 @@ $projects = db_select("
     FROM projects p
     LEFT JOIN tasks t ON p.id = t.project_id AND t.parent_id IS NULL
     LEFT JOIN task_statuses ts ON t.status_id = ts.id
-    WHERE p.created_by = ?
+    WHERE p.created_by = ? OR p.id IN (
+        SELECT project_id FROM project_members WHERE user_id = ?
+    )
     GROUP BY p.id
     ORDER BY p.created_at DESC
-", [$user['id']]);
+", [$user['id'], $user['id']]);
 
 // Filter to only active projects (has tasks in backlog, todo, or in_progress)
 // and calculate progress percentage

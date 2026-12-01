@@ -3,7 +3,7 @@ jQuery(document).ready(function($) {
     let currentMembers = [];
 
     function loadUsers() {
-        $.get(ts_url('/api/users/list.php'), function(response) {
+        $.get(ts_url('/api/members/list-users.php'), function(response) {
             if (response.success) {
                 const $select = $('#memberUser');
                 $select.html('');
@@ -50,7 +50,7 @@ jQuery(document).ready(function($) {
                         $('<td>').text(member.name),
                         $('<td>').text(member.member_since),
                         $('<td>').append(
-                            $('<button>').addClass('btn-outline').attr('data-member-id', member.id).append(ts_icon('trash'))
+                            $('<button>').addClass('btn-outline').attr('data-member-id', member.id).append('Remove')
                         )
                     );
 

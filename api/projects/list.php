@@ -17,10 +17,12 @@ $projects = db_select("
            COUNT(t.id) as task_count
     FROM projects p
     LEFT JOIN tasks t ON p.id = t.project_id AND t.parent_id IS NULL
-    WHERE p.created_by = ?
+    WHERE p.created_by = ? OR p.id IN (
+        SELECT project_id FROM project_members WHERE user_id = ?
+    )
     GROUP BY p.id
     ORDER BY p.created_at DESC
-", [$user['id']]);
+", [$user['id'], $user['id']]);
 
 echo json_encode(['success' => true, 'projects' => $projects]);
 

@@ -17,8 +17,8 @@ $task = db_select(
     "SELECT t.id, s.is_completed FROM tasks t
      JOIN projects p ON t.project_id = p.id 
      JOIN task_statuses s ON t.status_id = s.id
-     WHERE t.id = ? AND p.created_by = ?",
-    [$taskId, $user['id']]
+     WHERE t.id = ? AND (p.created_by = ? OR p.id IN (SELECT project_id FROM project_members WHERE user_id = ?))",
+    [$taskId, $user['id'], $user['id']]
 );
 
 if (empty($task)) {

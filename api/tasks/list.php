@@ -30,8 +30,8 @@ $limit = max(1, min(100, (int) ($_GET['limit'] ?? 50)));
 $offset = ($page - 1) * $limit;
 
 // Build WHERE clause with ONLY filter params
-$where = "p.created_by = ? AND t.parent_id IS NULL";
-$whereParams = [$user['id']];
+$where = "(p.created_by = ? OR p.id IN (SELECT project_id FROM project_members WHERE user_id = ?)) AND t.parent_id IS NULL";
+$whereParams = [$user['id'], $user['id']];
 
 // Filter by specific project if provided
 if ($projectId > 0) {

@@ -37,7 +37,7 @@ if ($description && strlen($description) > 10000) {
     exit;
 }
 
-$project = db_select("SELECT id FROM projects WHERE id = ? AND created_by = ?", [$projectId, $user['id']]);
+$project = db_select("SELECT id FROM projects WHERE id = ? AND (created_by = ? OR id IN (SELECT project_id FROM project_members WHERE user_id = ?))", [$projectId, $user['id'], $user['id']]);
 
 if (empty($project)) {
     http_response_code(403);
