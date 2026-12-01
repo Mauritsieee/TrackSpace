@@ -22,31 +22,22 @@
 @mixin table-styling {
   width: 100%;
   border-collapse: collapse;
-  background: $full-white;
   border-radius: 8px;
   overflow: hidden;
   font-size: 0.9rem;
 
   thead {
-    background: $primary-2;
-    
     th {
       padding: 0.75rem 1rem;
       text-align: left;
       font-weight: 600;
       font-size: 0.85rem;
-      color: $text-color;
     }
   }
 
   tbody {
     tr {
-      border-bottom: 1px solid $primary-2;
       transition: background 0.15s ease;
-
-      &:hover {
-        background: $primary-1;
-      }
 
       &:last-child {
         border-bottom: none;
@@ -61,10 +52,33 @@
       .status-badge,
       .priority-badge {
         background-color: var(--badge-color);
-        color: color-mix(in srgb, var(--badge-color) 35%, black);
+        color: color-mix(in srgb, var(--badge-color) 35%, $full-black);
         padding: 4px;
         border-radius: 6px;
         text-wrap: nowrap;
+      }
+    }
+  }
+}
+
+%primary-table {
+  @include table-styling;
+  background: $full-white;
+
+  thead {
+    background: $primary-2;
+    
+    th {
+      color: $text-color;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid $primary-2;
+
+      &:hover {
+        background: $primary-1;
       }
     }
   }

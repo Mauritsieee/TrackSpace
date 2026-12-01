@@ -1,6 +1,14 @@
 <?php
 include_once __DIR__ . '/handler.php';
+
+$project_color = htmlspecialchars($project['color']);
+$current_user = auth_user();
+
 ?>
+
+<script>
+    window.currentUserId = <?= $current_user['id'] ?>;
+</script>
 
 <div class="page-header">
     <div class="page-header-text">
@@ -23,11 +31,11 @@ include_once __DIR__ . '/handler.php';
             <button class="tab-menu-button" data-tabmenu="Tasks">
                 <?= __('Tasks') ?>
             </button>
-            <button class="tab-menu-button" data-tabmenu="Overview">
-                <?= __('Overview') ?>
+            <button class="tab-menu-button" data-tabmenu="Members">
+                <?= __('Members') ?>
             </button>
-            <button class="tab-menu-button" data-tabmenu="Files">
-                <?= __('Files') ?>
+            <button class="tab-menu-button" data-tabmenu="Information">
+                <?= __('Information') ?>
             </button>
             <button class="tab-menu-button" data-tabmenu="Settings">
                 <?= __('Settings') ?>
@@ -47,11 +55,102 @@ include_once __DIR__ . '/handler.php';
                 </div>
                 <div id="tasksList"></div>
             </section>
-            <section class="tab-menu-panel" data-tabmenu="Overview">
-                <h2><?= __('Overview') ?></h2>
+            <section class="tab-menu-panel" data-tabmenu="Members">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2><?= __('Members') ?></h2>
+                    <button class="add_member_form btn-primary"><?= ts_icon('plus'); ?> <?= __('Add member') ?></button>
+                </div>
+
+                <table class="project-members-table">
+                    <thead>
+                        <tr>
+                            <th><?= __('Name') ?></th>
+                            <th><?= __('Member since') ?></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="project-members-tbody">
+                        <tr><td colspan="3" style="text-align: center; color: #999;"><?= __('Loading members...') ?></td></tr>
+                    </tbody>
+                </table>
+                
             </section>
-            <section class="tab-menu-panel" data-tabmenu="Files">
-                <h2><?= __('Files') ?></h2>
+            <section class="tab-menu-panel" data-tabmenu="Information">
+                <h2><?= __('Information') ?></h2>
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <div class="row">
+                            <div class="col-6 mb-30">
+                                <div class="details-wrapper card--full">
+                                    <div class="detail-with-icon">
+                                        <div class="icon-wrapper" style="--color:<?= $project_color; ?>;">
+                                            <?= ts_icon('user'); ?>
+                                        </div>
+                                        <div class="text-wrapper">
+                                            <span class="title"><?= __('Created by') ?></span>
+                                            <span class="info"><?= $project_owner; ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-30">
+                                <div class="details-wrapper card--full">
+                                    <div class="detail-with-icon">
+                                        <div class="icon-wrapper" style="--color:<?= $project_color; ?>;">
+                                            <?= ts_icon('user-group'); ?>
+                                        </div>
+                                        <div class="text-wrapper">
+                                            <span class="title"><?= __('Members') ?></span>
+                                            <span class="info"><?= $project_member_count; ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-30">
+                                <div class="details-wrapper card--full">
+                                    <div class="detail-with-icon">
+                                        <div class="icon-wrapper" style="--color:<?= $project_color; ?>;">
+                                            <?= ts_icon('calendar'); ?>
+                                        </div>
+                                        <div class="text-wrapper">
+                                            <span class="title"><?= __('Created at') ?></span>
+                                            <span class="info"><?= $project_creation_date; ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-30">
+                                <div class="details-wrapper card--full">
+                                    <div class="detail-with-icon">
+                                        <div class="icon-wrapper" style="--color:<?= $project_color; ?>;">
+                                            <?= ts_icon('user-group'); ?>
+                                        </div>
+                                        <div class="text-wrapper">
+                                            <span class="title"><?= __('Active tasks') ?></span>
+                                            <span class="info"><?= $project_active_task_count; ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="card--full" id="project-status-chart">
+                                    <h2><?= __('Tasks by status') ?></h2>
+                                    <canvas id="project-status-canvas" style="max-height: 300px;"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card--full" id="project-priority-chart">
+                                    <h2><?= __('Tasks by priority') ?></h2>
+                                    <canvas id="project-priority-canvas" style="max-height: 300px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
             <section class="tab-menu-panel" data-tabmenu="Settings">
                 <h2><?= __('Settings') ?></h2>
@@ -102,5 +201,24 @@ include_once __DIR__ . '/handler.php';
     </div>
 </div>
 
-
-
+<div class="form-popup-wrapper" data-ts_popup="add_member_form" style="display:none;">
+    <div class="card func-card">
+        <div class="card-header">
+            <div class="card-title">
+                <h2><?= __('Add member') ?></h2>
+            </div>
+        </div>
+        <div class="card-main">
+            <form id="createMemberForm">
+                <input type="hidden" name="project_id" value="<?= $project['id'] ?>">
+                
+                <div class="form-group">
+                    <label for="memberUser"><?= __('User') ?></label>
+                    <select id="memberUser" name="user_id" required></select>
+                </div>
+                
+                <input type="submit" value="<?= __('Add') ?>" class="btn-outline">
+            </form>
+        </div>
+    </div>
+</div>

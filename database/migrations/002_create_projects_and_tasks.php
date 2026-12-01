@@ -128,19 +128,21 @@ return function (PDO $db): void {
     // Insert default task statuses
     $db->exec("
         INSERT IGNORE INTO task_statuses (id, name, slug, color, position, is_completed) VALUES
-        (1, 'Backlog', 'backlog', '#94A3B8', 0, 0),
-        (2, 'To Do', 'todo', '#7042D9', 1, 0),
-        (3, 'In Progress', 'in_progress', '#1CBD15', 2, 0),
-        (4, 'Done', 'done', '#439DFF', 4, 1),
-        (5, 'On Hold', 'on_hold', '#F59E0B', 3, 0),
-        (6, 'Cancelled', 'cancelled', '#EF4444', 5, 0)
+        (1, 'Backlog', 'backlog', '#3d3d3d', 0, 0),
+        (2, 'To Do', 'todo', '#6B7280', 1, 0),
+        (3, 'In Progress', 'in_progress', '#3B82F6', 2, 0),
+        (4, 'Done', 'done', '#16A34A', 4, 1),
+        (5, 'On Hold', 'on_hold', '#EAB308', 3, 0),
+        (6, 'Cancelled', 'cancelled', '#DC2626', 5, 0)
     ");
 
     // Insert default priority levels
     $db->exec("
         INSERT IGNORE INTO priority_levels (id, name, slug, color, position) VALUES
-        (1, 'Low', 'low', '#69db7c', 0),
-        (2, 'Normal', 'normal', '#a78bfa', 1),
-        (3, 'High', 'high', '#ff6b6b', 2)
+        (1, 'Very Low', 'very_low', '#93C5FD', 0),
+        (2, 'Low', 'low', '#3B82F6', 1),
+        (3, 'Normal', 'normal', '#EAB308', 2),
+        (4, 'High', 'high', '#F97316', 3),
+        (5, 'Very High', 'very_high', '#DC2626', 4)
     ");
 };

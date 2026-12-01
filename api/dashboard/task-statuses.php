@@ -11,19 +11,39 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 }
 
 $user = auth_user();
-$statuses = db_select(
-    "SELECT s.id, s.name, s.color, COUNT(t.id) AS task_count
-     FROM task_statuses s
-     LEFT JOIN (
-         SELECT t.id, t.status_id
-         FROM tasks t
-         JOIN projects p ON t.project_id = p.id
-         WHERE p.created_by = ? AND t.parent_id IS NULL
-     ) t ON t.status_id = s.id
-     GROUP BY s.id, s.name, s.color, s.position
-     ORDER BY s.position ASC, s.id ASC",
-    [$user['id']]
-);
+$projectId = $_GET['project_id'] ?? null;
+
+if ($projectId) {
+    // Filter by specific project
+    $statuses = db_select(
+        "SELECT s.id, s.name, s.color, COUNT(t.id) AS task_count
+         FROM task_statuses s
+         LEFT JOIN (
+             SELECT t.id, t.status_id
+             FROM tasks t
+             WHERE t.project_id = ? AND t.parent_id IS NULL
+         ) t ON t.status_id = s.id
+         GROUP BY s.id, s.name, s.color, s.position
+         ORDER BY s.position ASC, s.id ASC",
+        [$projectId]
+    );
+} else {
+    // Show all tasks for the current user
+    $statuses = db_select(
+        "SELECT s.id, s.name, s.color, COUNT(t.id) AS task_count
+         FROM task_statuses s
+         LEFT JOIN (
+             SELECT t.id, t.status_id
+             FROM tasks t
+             JOIN projects p ON t.project_id = p.id
+             WHERE p.created_by = ? AND t.parent_id IS NULL
+         ) t ON t.status_id = s.id
+         GROUP BY s.id, s.name, s.color, s.position
+         ORDER BY s.position ASC, s.id ASC",
+        [$user['id']]
+    );
+}
+
 foreach ($statuses as &$status) {
     $status['name'] = __($status['name']);
 }

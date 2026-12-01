@@ -36,4 +36,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Initialize sidebar-open cookie if not set
+if (!isset($_COOKIE['sidebar-open'])) {
+    setcookie('sidebar-open', 'true', time() + 31536000, '/');
+    $_COOKIE['sidebar-open'] = 'true';
+}
+
 require_once __DIR__ . '/auth.php';

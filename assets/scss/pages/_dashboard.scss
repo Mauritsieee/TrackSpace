@@ -63,7 +63,7 @@ body.page-dashboard {
 
       &.func-card {
         .dashboard-tasks-table {
-          @include table-styling;
+          @extend %primary-table;
         }
 
         .tasklist-wrapper {
@@ -132,4 +132,3 @@ body.page-dashboard {
     }
   }
 }
-

@@ -1,14 +1,69 @@
 body.page-project {
-    .tasks-panel {
-        margin-bottom: 1rem;
-        &-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+  .tasks-panel {
+    margin-bottom: 1rem;
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
 
-            h2 {
-                margin: 0;
+      h2 {
+        margin: 0;
+      }
+    }
+  }
+  section[data-tabmenu="Information"] {
+    .project-owner-card {
+      @extend .card--full;
+    }
+
+    .details-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      .detail-with-icon,
+      .detail {
+        display: flex;
+        flex-direction: column;
+        .title {
+          font-weight: 400;
+          color: $primary-8;
+        }
+        .info {
+          font-weight: 200;
+          color: $primary-8;
+          padding-left: 0.5rem;
+        }
+      }
+
+      .detail-with-icon {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+
+        .icon-wrapper {
+          @extend .btn-colored;
+        }
+
+        .text-wrapper {
+            display: flex;
+            flex-direction: column;
+            .info {
+                padding-left: 0;
+                font-size: 0.95rem;
             }
         }
+
+      }
     }
+
+    .with-icon {
+      @extend .card--full;
+    }
+  }
+  section[data-tabmenu="Members"] {
+    .project-members-table {
+      @extend %primary-table;
+    }
+  }
 }

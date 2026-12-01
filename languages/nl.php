@@ -19,6 +19,7 @@ return [
     
     'Open tasks' => 'Openstaande taken',
     'Tasks by status' => 'Taken per status',
+    'Tasks by priority' => 'Taken per prioriteit',
     'Loading task statuses...' => 'Taakstatussen laden...',
     'No tasks yet' => 'Nog geen taken',
     'Unable to load task statuses.' => 'Taakstatussen konden niet worden geladen.',
@@ -138,7 +139,8 @@ return [
     'Kanban' => 'Kanban',
     'List' => 'Lijst',
     'Table' => 'Tabel',
-    'Overview' => 'Overzicht',
+    'Members' => 'Leden',
+    'Information' => 'Informatie',
     'Files' => 'Bestanden',
     'No tasks found' => 'Geen taken gevonden',
     'Delete this task?' => 'Deze taak verwijderen?',

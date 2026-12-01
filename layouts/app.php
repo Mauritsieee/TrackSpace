@@ -25,11 +25,6 @@
 
 <?php
 
-if (!isset($_COOKIE['sidebar-open'])) {
-    setcookie('sidebar-open', 'true', time() + 31536000, '/');
-    $_COOKIE['sidebar-open'] = 'true';
-}
-
 $sidebarOpen = $_COOKIE['sidebar-open'] === 'true';
 
 ?>

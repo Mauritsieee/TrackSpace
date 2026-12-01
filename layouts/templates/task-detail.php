@@ -9,7 +9,6 @@ $taskId = $task['id'] ?? 0;
     <div class="task-detail-header">
         <div class="text">
             <h2><?= htmlspecialchars($task['title'] ?? '') ?></h2>
-            <p><?= htmlspecialchars($task['description'] ?? '') ?></p>
         </div>
         <div class="actions">
             <button class="btn-colored task-delete-btn" data-task-id="<?= $taskId ?>"><?= ts_icon('trash'); ?></button>

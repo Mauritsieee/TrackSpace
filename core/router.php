@@ -11,6 +11,12 @@ if (TS_BASE_PATH !== '' && (
 
 $path = rtrim($path, '/') ?: '/';
 
+// Routes that don't require authentication
+$publicRoutes = ['/login', '/register'];
+
+// Determine the page file
+$page = null;
+
 switch ($path) {
     case '/': // Homepage
     case '/dashboard':
@@ -48,6 +54,11 @@ switch ($path) {
         http_response_code(404);
         $page = TS_ROOT . '/pages/errors/404.php';
         break;
+}
+
+// Check authentication for protected routes
+if (!in_array($path, $publicRoutes)) {
+    auth_required();
 }
 
 require TS_ROOT . '/layouts/app.php';

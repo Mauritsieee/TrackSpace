@@ -4,6 +4,6 @@
 }
 
 .tasks-table {
-  @include table-styling;
+  @extend %primary-table;
 
 }

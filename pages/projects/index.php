@@ -36,7 +36,7 @@
                 
                 <div class="form-group">
                     <label for="projectDescription"><?= __('Description') ?></label>
-                    <textarea id="projectDescription" name="description" rows="3"></textarea>
+                    <textarea id="projectDescription" name="description" rows="3" required></textarea>
                 </div>
                 
                 <div class="form-group">
